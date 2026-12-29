@@ -2,14 +2,16 @@ import type * as React from 'react';
 import type { JSX } from 'react';
 
 interface SingleColumnLayoutProps extends React.ComponentPropsWithoutRef<'div'> {
-  header: React.ReactNode;
-  footer: React.ReactNode;
+  header?: React.ReactNode;
+  footer?: React.ReactNode;
+  maxWidth?: string;
   children: React.ReactNode;
 }
 
 const SingleColumnLayout = ({
   header,
   footer,
+  maxWidth = 'max-w-3xl',
   children,
   className = '',
   ...props
@@ -41,7 +43,7 @@ const SingleColumnLayout = ({
         flex
         flex-col
         w-full
-        max-w-3xl
+        ${maxWidth}
         space-y-2
       `}
       >

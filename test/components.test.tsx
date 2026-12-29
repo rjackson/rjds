@@ -198,4 +198,19 @@ describe('components', () => {
       expect(left.classList.contains('text-center')).toBe(false);
     }
   });
+
+  it('supports maxWidth and optional header/footer on SingleColumnLayout', () => {
+    const el = render(
+      <SingleColumnLayout maxWidth="max-w-7xl">
+        <p>Wide content</p>
+      </SingleColumnLayout>
+    );
+
+    const outer = el.firstElementChild;
+    const inner = outer?.firstElementChild;
+    expect(outer?.children).toHaveLength(1);
+    expect(inner?.classList.contains('max-w-7xl')).toBe(true);
+    expect(inner?.classList.contains('max-w-3xl')).toBe(false);
+    expect(inner?.textContent).toBe('Wide content');
+  });
 });
