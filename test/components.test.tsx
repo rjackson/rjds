@@ -19,6 +19,9 @@ import {
   Pill,
   Radio,
   Section,
+  SegmentedControl,
+  SegmentedControlItem,
+  segmentedControlItemClasses,
   Select,
   SingleColumnLayout,
   Textarea,
@@ -316,5 +319,60 @@ describe('components', () => {
     expect(inputs[0].classList.contains('accent-indigo-500')).toBe(true);
     expect(inputs[0].classList.contains('dark:accent-fuchsia-500')).toBe(true);
     expect(inputs[1].parentElement).toBe(el);
+  });
+
+  it('renders SegmentedControl with buttons, anchors, render props, and class helper', () => {
+    const el = render(
+      <>
+        <SegmentedControl aria-label="Mode">
+          <SegmentedControlItem active>Active</SegmentedControlItem>
+          <SegmentedControlItem>Inactive</SegmentedControlItem>
+        </SegmentedControl>
+        <SegmentedControl as="nav" aria-label="Sections" fullWidth={false}>
+          <SegmentedControlItem as="a" href="/a" active>
+            Link A
+          </SegmentedControlItem>
+          <SegmentedControlItem
+            active={false}
+            render={({ children, ...props }) => (
+              <a href="/b" {...props}>
+                {children}
+              </a>
+            )}
+          >
+            Link B
+          </SegmentedControlItem>
+        </SegmentedControl>
+      </>
+    );
+
+    const [buttonTrack, navTrack] = el.children;
+    expect(buttonTrack.tagName).toBe('DIV');
+    expect(buttonTrack.classList.contains('rounded-lg')).toBe(true);
+    expect(buttonTrack.classList.contains('bg-gray-200')).toBe(true);
+    expect(buttonTrack.classList.contains('dark:bg-gray-800')).toBe(true);
+
+    const [activeBtn, inactiveBtn] = buttonTrack.querySelectorAll('button');
+    expect(activeBtn.type).toBe('button');
+    expect(activeBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(activeBtn.classList.contains('bg-white')).toBe(true);
+    expect(activeBtn.classList.contains('shadow-sm')).toBe(true);
+    expect(activeBtn.classList.contains('dark:bg-gray-600')).toBe(true);
+
+    expect(inactiveBtn.getAttribute('aria-pressed')).toBe('false');
+    expect(inactiveBtn.classList.contains('text-gray-600')).toBe(true);
+    expect(inactiveBtn.classList.contains('bg-white')).toBe(false);
+
+    expect(navTrack.tagName).toBe('NAV');
+    expect(navTrack.classList.contains('inline-flex')).toBe(true);
+    const [linkA, linkB] = navTrack.querySelectorAll('a');
+    expect(linkA.getAttribute('aria-current')).toBe('page');
+    expect(linkA.classList.contains('bg-white')).toBe(true);
+    expect(linkB.getAttribute('aria-current')).toBeNull();
+    expect(linkB.textContent).toBe('Link B');
+    expect(linkB.classList.contains('text-gray-600')).toBe(true);
+
+    expect(segmentedControlItemClasses(true)).toContain('bg-white');
+    expect(segmentedControlItemClasses(false)).toContain('text-gray-600');
   });
 });

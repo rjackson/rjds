@@ -35,6 +35,8 @@ export * from './components/Pill';
 
 export * from './components/Radio';
 
+export * from './components/SegmentedControl';
+
 export * from './components/Textarea';
 
 // Hooks
