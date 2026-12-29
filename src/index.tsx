@@ -29,6 +29,8 @@ export * from './components/Select';
 
 export * from './components/Button';
 
+export * from './components/Pill';
+
 export * from './components/Textarea';
 
 // Hooks

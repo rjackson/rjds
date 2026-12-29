@@ -15,6 +15,7 @@ import {
   Input,
   inputClasses,
   Panel,
+  Pill,
   Section,
   Select,
   SingleColumnLayout,
@@ -233,5 +234,33 @@ describe('components', () => {
 
     expect(compact.classList.contains('w-64')).toBe(true);
     expect(compact.classList.contains('w-full')).toBe(false);
+  });
+
+  it('renders Pill with default colours and supports variant className overrides', () => {
+    const el = render(
+      <>
+        <Pill>Default</Pill>
+        <Pill className="text-xs ml-2">Small</Pill>
+        <Pill className="bg-amber-100 text-amber-900">Warning</Pill>
+      </>
+    );
+
+    const [def, small, warning] = el.querySelectorAll('span');
+    expect(def.classList.contains('rounded-full')).toBe(true);
+    expect(def.classList.contains('bg-indigo-100')).toBe(true);
+    expect(def.classList.contains('text-indigo-900')).toBe(true);
+    expect(def.classList.contains('dark:bg-fuchsia-100')).toBe(true);
+    expect(def.classList.contains('dark:text-fuchsia-900')).toBe(true);
+
+    expect(small.classList.contains('text-xs')).toBe(true);
+    expect(small.classList.contains('bg-indigo-100')).toBe(true);
+    expect(small.classList.contains('text-indigo-900')).toBe(true);
+
+    expect(warning.classList.contains('bg-amber-100')).toBe(true);
+    expect(warning.classList.contains('text-amber-900')).toBe(true);
+    expect(warning.classList.contains('bg-indigo-100')).toBe(false);
+    expect(warning.classList.contains('text-indigo-900')).toBe(false);
+    expect(warning.classList.contains('dark:bg-fuchsia-100')).toBe(false);
+    expect(warning.classList.contains('dark:text-fuchsia-900')).toBe(false);
   });
 });
