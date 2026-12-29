@@ -5,6 +5,7 @@ import {
   Alert,
   Anchor,
   Button,
+  Checkbox,
   DescriptionList,
   DescriptionListItem,
   H2,
@@ -88,6 +89,7 @@ describe('components', () => {
     const input = createRef<HTMLInputElement>();
     const select = createRef<HTMLSelectElement>();
     const textarea = createRef<HTMLTextAreaElement>();
+    const checkbox = createRef<HTMLInputElement>();
 
     render(
       <>
@@ -102,6 +104,7 @@ describe('components', () => {
           <option>Option</option>
         </Select>
         <Textarea ref={textarea} aria-label="Textarea" />
+        <Checkbox ref={checkbox}>Check</Checkbox>
       </>
     );
 
@@ -110,6 +113,7 @@ describe('components', () => {
     expect(input.current).toBeInstanceOf(HTMLInputElement);
     expect(select.current).toBeInstanceOf(HTMLSelectElement);
     expect(textarea.current).toBeInstanceOf(HTMLTextAreaElement);
+    expect(checkbox.current).toBeInstanceOf(HTMLInputElement);
   });
 
   it('gives Input bg-white and avoids w-full specificity collisions', () => {
@@ -262,5 +266,27 @@ describe('components', () => {
     expect(warning.classList.contains('text-indigo-900')).toBe(false);
     expect(warning.classList.contains('dark:bg-fuchsia-100')).toBe(false);
     expect(warning.classList.contains('dark:text-fuchsia-900')).toBe(false);
+  });
+
+  it('renders Checkbox with accent classes and optional labels', () => {
+    const el = render(
+      <>
+        <Checkbox defaultChecked>Show completed</Checkbox>
+        <Checkbox label="Label prop" />
+        <Checkbox aria-label="Bare checkbox" />
+      </>
+    );
+
+    const labels = el.querySelectorAll('label');
+    expect(labels).toHaveLength(2);
+    expect(labels[0].textContent).toBe('Show completed');
+    expect(labels[1].textContent).toBe('Label prop');
+
+    const inputs = el.querySelectorAll('input');
+    expect(inputs).toHaveLength(3);
+    expect(inputs[0].type).toBe('checkbox');
+    expect(inputs[0].classList.contains('accent-indigo-500')).toBe(true);
+    expect(inputs[0].classList.contains('dark:accent-fuchsia-500')).toBe(true);
+    expect(inputs[2].parentElement).toBe(el);
   });
 });
