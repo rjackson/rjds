@@ -17,6 +17,7 @@ import {
   inputClasses,
   Panel,
   Pill,
+  Radio,
   Section,
   Select,
   SingleColumnLayout,
@@ -90,6 +91,7 @@ describe('components', () => {
     const select = createRef<HTMLSelectElement>();
     const textarea = createRef<HTMLTextAreaElement>();
     const checkbox = createRef<HTMLInputElement>();
+    const radio = createRef<HTMLInputElement>();
 
     render(
       <>
@@ -105,6 +107,9 @@ describe('components', () => {
         </Select>
         <Textarea ref={textarea} aria-label="Textarea" />
         <Checkbox ref={checkbox}>Check</Checkbox>
+        <Radio ref={radio} name="choice" value="a">
+          Option A
+        </Radio>
       </>
     );
 
@@ -114,6 +119,7 @@ describe('components', () => {
     expect(select.current).toBeInstanceOf(HTMLSelectElement);
     expect(textarea.current).toBeInstanceOf(HTMLTextAreaElement);
     expect(checkbox.current).toBeInstanceOf(HTMLInputElement);
+    expect(radio.current).toBeInstanceOf(HTMLInputElement);
   });
 
   it('gives Input bg-white and avoids w-full specificity collisions', () => {
@@ -288,5 +294,27 @@ describe('components', () => {
     expect(inputs[0].classList.contains('accent-indigo-500')).toBe(true);
     expect(inputs[0].classList.contains('dark:accent-fuchsia-500')).toBe(true);
     expect(inputs[2].parentElement).toBe(el);
+  });
+
+  it('renders Radio with accent classes and optional labels', () => {
+    const el = render(
+      <>
+        <Radio name="view" value="list" defaultChecked>
+          List view
+        </Radio>
+        <Radio name="view" value="grid" aria-label="Bare radio" />
+      </>
+    );
+
+    const labels = el.querySelectorAll('label');
+    expect(labels).toHaveLength(1);
+    expect(labels[0].textContent).toBe('List view');
+
+    const inputs = el.querySelectorAll('input');
+    expect(inputs).toHaveLength(2);
+    expect(inputs[0].type).toBe('radio');
+    expect(inputs[0].classList.contains('accent-indigo-500')).toBe(true);
+    expect(inputs[0].classList.contains('dark:accent-fuchsia-500')).toBe(true);
+    expect(inputs[1].parentElement).toBe(el);
   });
 });

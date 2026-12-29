@@ -33,6 +33,8 @@ export * from './components/Checkbox';
 
 export * from './components/Pill';
 
+export * from './components/Radio';
+
 export * from './components/Textarea';
 
 // Hooks
