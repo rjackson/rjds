@@ -136,4 +136,43 @@ describe('components', () => {
 
     expect(optOut.classList.contains('w-full')).toBe(false);
   });
+
+  it('renders Select with a CSS grid wrapper and inline SVG chevron', () => {
+    const el = render(
+      <>
+        <Select aria-label="Full">
+          <option value="1">One</option>
+        </Select>
+        <Select aria-label="Narrow" className="w-40">
+          <option value="1">One</option>
+        </Select>
+      </>
+    );
+
+    const wrappers = el.querySelectorAll('span');
+    expect(wrappers).toHaveLength(2);
+
+    const fullWrapper = wrappers[0];
+    const fullSelect = fullWrapper.querySelector('select');
+    const chevron = fullWrapper.querySelector('svg');
+
+    expect(fullWrapper.classList.contains('grid')).toBe(true);
+    expect(fullWrapper.classList.contains('w-full')).toBe(true);
+    expect(fullSelect?.classList.contains('appearance-none')).toBe(true);
+    expect(fullSelect?.classList.contains('col-start-1')).toBe(true);
+    expect(fullSelect?.classList.contains('row-start-1')).toBe(true);
+    expect(fullSelect?.classList.contains('cursor-pointer')).toBe(true);
+    expect(fullSelect?.classList.contains('bg-white')).toBe(true);
+    expect(fullSelect?.classList.contains('pr-8')).toBe(true);
+    expect(fullSelect?.classList.contains('w-full')).toBe(true);
+    expect(chevron?.getAttribute('aria-hidden')).toBe('true');
+    expect(chevron?.classList.contains('pointer-events-none')).toBe(true);
+    expect(chevron?.classList.contains('justify-self-end')).toBe(true);
+
+    const narrowWrapper = wrappers[1];
+    const narrowSelect = narrowWrapper.querySelector('select');
+    expect(narrowWrapper.classList.contains('inline-grid')).toBe(true);
+    expect(narrowSelect?.classList.contains('w-40')).toBe(true);
+    expect(narrowSelect?.classList.contains('w-full')).toBe(false);
+  });
 });
