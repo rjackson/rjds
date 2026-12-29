@@ -13,6 +13,7 @@ import {
   H5,
   Header,
   Input,
+  inputClasses,
   Panel,
   Section,
   Select,
@@ -104,5 +105,35 @@ describe('components', () => {
     expect(button.current).toBeInstanceOf(HTMLButtonElement);
     expect(input.current).toBeInstanceOf(HTMLInputElement);
     expect(select.current).toBeInstanceOf(HTMLSelectElement);
+  });
+
+  it('gives Input bg-white and avoids w-full specificity collisions', () => {
+    expect(inputClasses).toContain('bg-white');
+    expect(inputClasses).toContain('w-full');
+
+    const el = render(
+      <>
+        <Input aria-label="Default" />
+        <Input aria-label="Fixed" className="w-24" />
+        <Input aria-label="Auto" className="w-auto" />
+        <Input aria-label="Responsive" className="sm:w-48 max-w-xs" />
+        <Input aria-label="OptOut" fullWidth={false} />
+      </>
+    );
+
+    const [def, fixed, auto, responsive, optOut] = el.querySelectorAll('input');
+    expect(def.classList.contains('bg-white')).toBe(true);
+    expect(def.classList.contains('w-full')).toBe(true);
+
+    expect(fixed.classList.contains('w-24')).toBe(true);
+    expect(fixed.classList.contains('w-full')).toBe(false);
+
+    expect(auto.classList.contains('w-auto')).toBe(true);
+    expect(auto.classList.contains('w-full')).toBe(false);
+
+    expect(responsive.classList.contains('w-full')).toBe(true);
+    expect(responsive.classList.contains('sm:w-48')).toBe(true);
+
+    expect(optOut.classList.contains('w-full')).toBe(false);
   });
 });
