@@ -175,4 +175,27 @@ describe('components', () => {
     expect(narrowSelect?.classList.contains('w-40')).toBe(true);
     expect(narrowSelect?.classList.contains('w-full')).toBe(false);
   });
+
+  it('supports align prop on H2, H3, H4, and H5', () => {
+    const el = render(
+      <>
+        <H2>Center 2</H2>
+        <H2 align="left">Left 2</H2>
+        <H3>Center 3</H3>
+        <H3 align="left">Left 3</H3>
+        <H4>Center 4</H4>
+        <H4 align="left">Left 4</H4>
+        <H5>Center 5</H5>
+        <H5 align="left">Left 5</H5>
+      </>
+    );
+
+    for (const tag of ['h2', 'h3', 'h4', 'h5']) {
+      const [centered, left] = el.querySelectorAll(tag);
+      expect(centered.classList.contains('text-center')).toBe(true);
+      expect(centered.classList.contains('text-left')).toBe(false);
+      expect(left.classList.contains('text-left')).toBe(true);
+      expect(left.classList.contains('text-center')).toBe(false);
+    }
+  });
 });
