@@ -18,6 +18,7 @@ import {
   Section,
   Select,
   SingleColumnLayout,
+  Textarea,
   UnorderedList,
 } from '../src';
 
@@ -85,6 +86,7 @@ describe('components', () => {
     const button = createRef<HTMLButtonElement>();
     const input = createRef<HTMLInputElement>();
     const select = createRef<HTMLSelectElement>();
+    const textarea = createRef<HTMLTextAreaElement>();
 
     render(
       <>
@@ -98,6 +100,7 @@ describe('components', () => {
         <Select ref={select} aria-label="Select">
           <option>Option</option>
         </Select>
+        <Textarea ref={textarea} aria-label="Textarea" />
       </>
     );
 
@@ -105,6 +108,7 @@ describe('components', () => {
     expect(button.current).toBeInstanceOf(HTMLButtonElement);
     expect(input.current).toBeInstanceOf(HTMLInputElement);
     expect(select.current).toBeInstanceOf(HTMLSelectElement);
+    expect(textarea.current).toBeInstanceOf(HTMLTextAreaElement);
   });
 
   it('gives Input bg-white and avoids w-full specificity collisions', () => {
@@ -212,5 +216,22 @@ describe('components', () => {
     expect(inner?.classList.contains('max-w-7xl')).toBe(true);
     expect(inner?.classList.contains('max-w-3xl')).toBe(false);
     expect(inner?.textContent).toBe('Wide content');
+  });
+
+  it('renders Textarea styled like Input', () => {
+    const el = render(
+      <>
+        <Textarea aria-label="Notes" rows={4} />
+        <Textarea aria-label="Compact" className="w-64" />
+      </>
+    );
+
+    const [notes, compact] = el.querySelectorAll('textarea');
+    expect(notes.classList.contains('bg-white')).toBe(true);
+    expect(notes.classList.contains('w-full')).toBe(true);
+    expect(notes.getAttribute('rows')).toBe('4');
+
+    expect(compact.classList.contains('w-64')).toBe(true);
+    expect(compact.classList.contains('w-full')).toBe(false);
   });
 });

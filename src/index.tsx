@@ -29,5 +29,7 @@ export * from './components/Select';
 
 export * from './components/Button';
 
+export * from './components/Textarea';
+
 // Hooks
 export * from './hooks/usePrefersDark';
