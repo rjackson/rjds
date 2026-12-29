@@ -36,3 +36,14 @@
 - Input: no longer passes `children` to the `<input>` element, which can't have any
 - Anchor, Button, Input, Select: set `displayName`, so they're named in React DevTools
 - Tooling: tsc build instead of tsdx, Vitest, ESLint 9, TypeScript 6
+
+## 0.7.0
+
+- Select: replace native-appearance workaround with CSS grid wrapper and inline SVG chevron
+- Input: add `bg-white` in light mode, and support `fullWidth` / automatic width-class detection so custom widths (e.g. `w-24`, `w-auto`) aren't overridden by `w-full` in Tailwind v4
+- H2, H3, H4, H5: add `align?: 'center' | 'left'` prop (default `'center'`)
+- SingleColumnLayout: add `maxWidth?: string` prop (default `'max-w-3xl'`) and make `header` and `footer` optional
+- Add Textarea component
+- Add Pill component
+- Add Checkbox and Radio components
+- Add SegmentedControl and SegmentedControlItem components (with router-agnostic `render` prop and `segmentedControlItemClasses` helper)
